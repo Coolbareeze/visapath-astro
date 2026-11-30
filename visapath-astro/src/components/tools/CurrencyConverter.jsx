@@ -46,12 +46,19 @@ export default function CurrencyConverter() {
   return (
     <div className="bg-white border border-gray-200 rounded-lg p-6">
       <div className="mb-6">
-        <button type="button"
-          onClick={() => { setAmount(10000); setFrom('USD'); setTo('PKR'); }}
-          className="border border-brand-600 text-brand-600 rounded-lg px-4 py-3 font-medium hover:bg-brand-50">
-          Convert USD 10,000 to PKR
-        </button>
-        <p className="text-sm text-gray-600 mt-2">Sets the amount and currencies below. You can change them anytime.</p>
+        <p className="text-sm font-medium text-gray-700 mb-2">Quick USD to PKR amounts</p>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Quick USD to PKR amounts">
+          {[100, 500, 1000, 5000, 10000].map(value => (
+            <button key={value} type="button"
+              onClick={() => { setAmount(value); setFrom('USD'); setTo('PKR'); }}
+              aria-label={'Convert USD ' + value.toLocaleString('en-GB') + ' to PKR'}
+              aria-pressed={Number(amount) === value && from === 'USD' && to === 'PKR'}
+              className="border border-brand-600 text-brand-600 rounded-lg px-4 py-3 font-medium hover:bg-brand-50 aria-pressed:bg-brand-50">
+              USD {value.toLocaleString('en-GB')}
+            </button>
+          ))}
+        </div>
+        <p className="text-sm text-gray-600 mt-2">Choose an amount to convert US dollars to Pakistani rupees. You can change the amount and currencies below.</p>
       </div>
       <div className="mb-4">
         <label htmlFor="converter-amount" className="block text-sm font-medium text-gray-700 mb-2">Amount</label>
