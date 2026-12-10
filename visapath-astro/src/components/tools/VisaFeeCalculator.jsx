@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { visaFees, checked, otherFeeSources } from '../../data/visa-fees.js';
-import { convertFee } from '../../lib/travel-math.js';
+import { convertFee, validRateResponse } from '../../lib/travel-math.js';
 export default function VisaFeeCalculator() {
   const [selected, setSelected] = useState(0);
   const [currency, setCurrency] = useState('PKR');
@@ -13,7 +13,8 @@ export default function VisaFeeCalculator() {
       .then(r => { if (!r.ok) throw new Error('Rates unavailable'); return r.json(); })
       .then(data => {
         const stamp = Number(data.time_last_update_unix) * 1000;
-        if (data.result !== 'success' || !Number.isFinite(stamp) || stamp > Date.now() + 3600000 || Date.now() - stamp > 72 * 3600000) throw new Error('Rates are stale');
+        const required = ['USD', 'PKR', 'GBP', 'CAD', 'EUR'];
+        if (!validRateResponse(data, required)) throw new Error('Rates are invalid or stale');
         setRates(data.rates);
         setRateDate(new Date(stamp).toLocaleDateString('en-GB', { timeZone: 'UTC' }));
       }).catch(error => { if (error.name !== 'AbortError') setRateError(true); });

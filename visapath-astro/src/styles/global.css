@@ -12,3 +12,11 @@ html { scroll-behavior: smooth; font-family: system-ui, -apple-system, sans-seri
 .prose ol { list-style: decimal; padding-left: 1.5rem; margin: 1rem 0; }
 .prose li { line-height: 1.7; margin: .35rem 0; }
 :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .95rem; }
+.prose th, .prose td { border: 1px solid #d1d5db; padding: .75rem; text-align: left; vertical-align: top; }
+.prose thead { background: #eff6ff; }
+.prose caption { text-align: left; font-weight: 600; margin-bottom: .5rem; }
+.prose details { border: 1px solid #d1d5db; border-radius: .5rem; padding: 1rem; margin: 1rem 0; }
+.prose summary { cursor: pointer; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { header, footer, #privacy-banner, button { display: none !important; } main { width: 100%; } }

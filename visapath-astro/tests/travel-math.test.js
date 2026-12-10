@@ -1,6 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseDay, schengenDays, convertFee, addMonths, budgetTotal, stayDates } from '../src/lib/travel-math.js';
+import { parseDay, schengenDays, convertFee, addMonths, budgetTotal, stayDates, validRateResponse } from '../src/lib/travel-math.js';
+
+test('rate services reject missing, non-numeric and stale conversion data', () => {
+  const now = Date.UTC(2026, 11, 10), currencies = ['USD', 'PKR'];
+  const data = { result: 'success', time_last_update_unix: now / 1000, rates: { USD: 1, PKR: 280 } };
+  assert.equal(validRateResponse(data, currencies, now), true);
+  assert.equal(validRateResponse({ ...data, rates: { USD: 1 } }, currencies, now), false);
+  assert.equal(validRateResponse({ ...data, rates: { USD: 1, PKR: '280' } }, currencies, now), false);
+  assert.equal(validRateResponse({ ...data, rates: { USD: 1, PKR: 0 } }, currencies, now), false);
+  assert.equal(validRateResponse({ ...data, time_last_update_unix: (now - 73 * 3600000) / 1000 }, currencies, now), false);
+  assert.equal(validRateResponse({ ...data, time_last_update_unix: (now + 2 * 3600000) / 1000 }, currencies, now), false);
+  assert.equal(validRateResponse(null, currencies, now), false);
+});
 
 test('rejects impossible dates rather than normalising them', () => {
   assert.equal(parseDay('2026-02-30'), null);

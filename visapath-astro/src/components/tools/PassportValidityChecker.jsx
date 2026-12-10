@@ -6,7 +6,7 @@ export default function PassportValidityChecker() {
   const [end, setEnd] = useState('');
   const [mode, setMode] = useState('Schengen');
   const [months, setMonths] = useState(6);
-  const extraMonths = mode === 'Schengen' ? 3 : mode === 'UK' ? 0 : months;
+  const extraMonths = mode === 'Schengen' ? 3 : mode === 'UK' ? 0 : months === '' ? NaN : Number(months);
   const required = addMonths(end, extraMonths);
   const valid = required && parseDay(expiry) !== null;
   const passes = valid && expiry >= required;
@@ -38,7 +38,7 @@ export default function PassportValidityChecker() {
           <label className="block mb-4">
             How many extra months are required?
             <input type="number" min="0" max="120" step="1" value={months}
-              onChange={e => setMonths(Number(e.target.value))}
+              onChange={e => setMonths(e.target.value)}
               className="block border rounded p-2 w-full" />
           </label>
         </>
