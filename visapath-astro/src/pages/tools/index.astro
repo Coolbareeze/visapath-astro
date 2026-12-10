@@ -5,7 +5,7 @@ const tools = [
   { href: '/tools/visa-fee-calculator/', title: 'Visa Fee Calculator', desc: 'Sourced base fees, currency estimates and official fee services.' },
   { href: '/tools/schengen-90-180-calculator/', title: 'Schengen 90/180 Calculator', desc: 'Track days spent across all 29 Schengen countries.' },
   { href: '/tools/passport-validity-checker/', title: 'Passport Validity Checker', desc: 'Check if your passport has enough time left for your trip.' },
-  { href: '/tools/pkr-currency-converter/', title: 'PKR Currency Converter', desc: 'Live rates — PKR to 16 currencies for travel budgeting.' },
+  { href: '/tools/pkr-currency-converter/', title: 'PKR Currency Converter', desc: 'Reference rates — PKR to 16 currencies for travel budgeting.' },
   { href: '/tools/document-checklist-generator/', title: 'Document Checklist', desc: 'Track preparation tasks and consult official checklists.' },
   { href: '/tools/visa-processing-time/', title: 'Processing Time Lookup', desc: 'Official processing tools and route-specific timing checks.' },
   { href: '/tools/travel-insurance-calculator/', title: 'Travel Insurance Calculator', desc: 'Add current insurer quotes and optional costs.' },
@@ -25,7 +25,7 @@ const tools = [
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       {tools.map((t) => (
         <a href={t.href} class="block border border-gray-200 rounded-lg p-6 hover:border-brand-500 hover:shadow-md transition">
-          <h3 class="font-semibold text-lg mb-2 text-brand-600">{t.title}</h3>
+          <h2 class="font-semibold text-lg mb-2 text-brand-600">{t.title}</h2>
           <p class="text-gray-600 text-sm">{t.desc}</p>
         </a>
       ))}

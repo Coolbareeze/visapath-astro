@@ -1,0 +1,12 @@
+---
+interface Props { workflow: { title: string; steps: string[][]; example: string } }
+const { workflow } = Astro.props;
+---
+<section id="preparation-workflow" class="prose max-w-none mt-10" aria-label="Practical preparation exercise">
+  <h2>{workflow.title}</h2>
+  <p>This VisaPath planning exercise helps you review your own records. It supplements the official instructions linked in this guide.</p>
+  <ol>{workflow.steps.map(([task, check]) => <li><strong>{task}.</strong> {check}</li>)}</ol>
+  <h3>A fictional example to work through</h3>
+  <p>{workflow.example}</p>
+  <p class="text-sm text-gray-600">Planning exercise added 10 December 2026. This is an organisation method, not an official checklist or an approval prediction. Source review dates above apply to the main guide.</p>
+</section>

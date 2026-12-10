@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 const QUESTIONS = {
   'US B1/B2 (Tourist/Business)': [
@@ -85,6 +85,7 @@ const QUESTIONS = {
 };
 
 export default function InterviewQuestions() {
+  const id = useId();
   const [visa, setVisa] = useState('US B1/B2 (Tourist/Business)');
   const [revealed, setRevealed] = useState({});
 
@@ -98,7 +99,7 @@ export default function InterviewQuestions() {
       <div className="flex flex-wrap items-end gap-3 mb-6">
         <div className="flex-1 min-w-[200px]">
           <label className="block text-sm font-medium text-gray-700 mb-2">Visa Type</label>
-          <select value={visa} onChange={(e) => { setVisa(e.target.value); setRevealed({}); }}
+          <select aria-label="Visa Type" value={visa} onChange={(e) => { setVisa(e.target.value); setRevealed({}); }}
                   className="border border-gray-300 rounded-lg px-3 py-2 w-full">
             {Object.keys(QUESTIONS).map((v) => <option key={v} value={v}>{v}</option>)}
           </select>
@@ -112,17 +113,14 @@ export default function InterviewQuestions() {
 
       <ol className="space-y-2">
         {questions.map((q, i) => (
-          <li key={i} onClick={() => toggle(i)}
-              className="p-3 border border-gray-200 rounded-lg cursor-pointer hover:border-brand-500">
-            <div className="flex items-start gap-3">
+          <li key={i} className="border border-gray-200 rounded-lg hover:border-brand-500">
+            <button type="button" onClick={() => toggle(i)} aria-expanded={!!revealed[i]} aria-controls={`${id}-tip-${i}`} className="flex items-start gap-3 p-3 w-full text-left">
               <span className="font-semibold text-brand-600">{i + 1}.</span>
               <span className="text-gray-800">{q}</span>
-            </div>
-            {revealed[i] && (
-              <div className="mt-2 pl-6 text-sm text-gray-600 italic">
+            </button>
+              <div id={`${id}-tip-${i}`} hidden={!revealed[i]} className="px-6 pb-3 text-sm text-gray-600 italic">
                 Keep your answer short (1–2 sentences), honest, and specific. Have dates, costs, and names ready.
               </div>
-            )}
           </li>
         ))}
       </ol>

@@ -1,4 +1,10 @@
 const DAY = 86400000;
+export function validRateResponse(data, currencies, now = Date.now()) {
+  const stamp = Number(data?.time_last_update_unix) * 1000;
+  return data?.result === 'success' && Number.isFinite(stamp) &&
+    stamp <= now + 3600000 && now - stamp <= 72 * 3600000 &&
+    currencies.every(code => Number.isFinite(data.rates?.[code]) && data.rates[code] > 0);
+}
 export function parseDay(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const time = Date.parse(`${value}T00:00:00Z`);

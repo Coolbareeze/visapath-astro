@@ -24,8 +24,9 @@ const { title, description, canonical, ogImage, schema } = Astro.props;
   <SEO title={title} description={description} canonical={canonical} ogImage={ogImage} schema={schema} />
 
 </head><body class="min-h-screen flex flex-col bg-white text-gray-900 antialiased">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:block focus:p-3 focus:bg-white">Skip to main content</a>
   <Header />
-  <main class="flex-1"><slot /></main>
+  <main id="main-content" class="flex-1"><slot /></main>
   <Footer />
 </body>
 </html>

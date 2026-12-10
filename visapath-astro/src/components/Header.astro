@@ -9,14 +9,14 @@ const nav = [
 <header class="border-b border-gray-200 bg-white sticky top-0 z-50">
   <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
     <a href="/" class="flex items-center" aria-label="VisaPath.pk home">   <img src="/logo.png" width="240" height="80" alt="VisaPath.pk — Your Guide to Global Opportunities" class="h-10 md:h-12 w-auto" /> </a>
-    <nav class="hidden md:flex gap-6">
+    <nav aria-label="Main navigation" class="hidden md:flex gap-6">
       {nav.map((i) => (
         <a href={i.href} class="text-gray-700 hover:text-brand-600 font-medium">{i.label}</a>
       ))}
     </nav>
-    <button class="md:hidden" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false" id="menu-btn">☰</button>
+    <button class="md:hidden min-w-[44px] min-h-[44px]" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false" id="menu-btn">☰</button>
   </div>
-  <nav id="mobile-nav" class="hidden md:hidden border-t border-gray-200 px-4 py-3 space-y-2">
+  <nav aria-label="Mobile navigation" id="mobile-nav" class="hidden md:hidden border-t border-gray-200 px-4 py-3 space-y-2">
     {nav.map((i) => (
       <a href={i.href} class="block py-2 text-gray-700">{i.label}</a>
     ))}
@@ -27,5 +27,14 @@ const nav = [
     const nav = document.getElementById('mobile-nav');
     nav?.classList.toggle('hidden');
     document.getElementById('menu-btn')?.setAttribute('aria-expanded', String(!nav?.classList.contains('hidden')));
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const nav = document.getElementById('mobile-nav');
+    if (nav?.classList.contains('hidden')) return;
+    nav?.classList.add('hidden');
+    const button = document.getElementById('menu-btn');
+    button?.setAttribute('aria-expanded', 'false');
+    button?.focus();
   });
 </script>

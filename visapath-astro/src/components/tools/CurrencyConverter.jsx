@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { convertFee } from '../../lib/travel-math.js';
+import { convertFee, validRateResponse } from '../../lib/travel-math.js';
 
 const CURRENCIES = ['USD', 'PKR', 'GBP', 'EUR', 'AED', 'SAR', 'TRY', 'THB', 'MYR', 'CAD', 'AUD', 'SGD', 'QAR', 'OMR', 'CNY', 'JPY', 'INR'];
 
@@ -20,10 +20,7 @@ export default function CurrencyConverter() {
       })
       .then(data => {
         const timestamp = Number(data.time_last_update_unix) * 1000;
-        const age = Date.now() - timestamp;
-        if (data.result !== 'success' || !Number.isFinite(timestamp) ||
-            age < -3600000 || age > 72 * 3600000 ||
-            !CURRENCIES.every(code => Number.isFinite(data.rates?.[code]) && data.rates[code] > 0)) {
+        if (!validRateResponse(data, CURRENCIES)) {
           throw new Error('Invalid or outdated rates');
         }
         setRates(data.rates);
