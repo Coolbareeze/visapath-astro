@@ -37,9 +37,7 @@ const schema = {
       <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
         Free Visa & Travel Tools for Pakistanis
       </h1>
-      <p class="text-lg text-gray-700 mb-8">
-        11 calculators and 13 country guides. UK, US, Canada, Schengen, UAE, Turkey, Thailand, Malaysia, Umrah — all free, built for Pakistani passport holders.
-      </p>
+      <p class="text-lg text-gray-700 mb-8">Plan the practical parts of your trip: check passport dates, separate visa fees from extra charges, count past Schengen visits and compare travel costs in Pakistani rupees.</p>
       <div class="flex gap-4 justify-center flex-wrap">
         <a href="/tools/" class="inline-block bg-brand-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-brand-700">
           Browse Tools
@@ -49,6 +47,16 @@ const schema = {
         </a>
       </div>
     </div>
+  </section>
+
+  <section class="py-12 max-w-6xl mx-auto px-4" aria-labelledby="start-here">
+    <h2 id="start-here" class="text-3xl font-bold mb-6">Start with the question you need to answer</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="border rounded-lg p-6"><h3 class="font-semibold text-xl mb-3">1. Are my travel dates workable?</h3><p class="mb-3">Compare your passport expiry with your itinerary. Returning to Europe? Check your previous visits before choosing another stay.</p><p><a class="text-brand-600 underline" href="/tools/passport-validity-checker/">Check passport dates</a> · <a class="text-brand-600 underline" href="/tools/schengen-90-180-calculator/">Count Schengen days</a></p></div>
+      <div class="border rounded-lg p-6"><h3 class="font-semibold text-xl mb-3">2. What should I budget?</h3><p class="mb-3">Keep the original fee currency, convert separate quotes to PKR and add only the costs that apply to your application.</p><p><a class="text-brand-600 underline" href="/tools/visa-fee-calculator/">Build a fee budget</a> · <a class="text-brand-600 underline" href="/tools/pkr-currency-converter/">Compare currencies</a></p></div>
+      <div class="border rounded-lg p-6"><h3 class="font-semibold text-xl mb-3">3. What evidence should I prepare?</h3><p class="mb-3">Read your destination guide, open the official checklist and organise documents around your genuine trip. A calculator result cannot decide eligibility.</p><p><a class="text-brand-600 underline" href="/guides/">Choose a destination guide</a> · <a class="text-brand-600 underline" href="/tools/document-checklist-generator/">Organise preparation tasks</a></p></div>
+    </div>
+    <p class="mt-6 text-gray-700">Each tool explains its assumptions and worked examples. Government sources set the requirements; VisaPath helps you understand the calculation and organise your next step. Read <a class="text-brand-600 underline" href="/editorial-policy/">how we check and correct information</a>.</p>
   </section>
 
   <section class="py-16 max-w-6xl mx-auto px-4">
@@ -68,7 +76,7 @@ const schema = {
 
   <section class="py-16 bg-gray-50">
     <div class="max-w-6xl mx-auto px-4">
-      <h2 class="text-3xl font-bold mb-8">Latest Guides</h2>
+      <h2 class="text-3xl font-bold mb-8">Destination Guides</h2>
       <div class="grid md:grid-cols-2 gap-4">
         {guides.map((g) => (
           <a href={g.href} class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-brand-500 hover:shadow-md transition">

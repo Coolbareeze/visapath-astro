@@ -6,12 +6,13 @@ interface Props {
   intro: string;
   sections: { heading: string; paragraphs: string[]; source?: number }[];
   sources: { title: string; url: string }[];
+  modified?: string;
 }
-const { title, description, intro, sections, sources } = Astro.props;
+const { title, description, intro, sections, sources, modified = '2026-11-14' } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 const schema = {
   '@context': 'https://schema.org', '@type': 'Article', headline: title,
-  description, mainEntityOfPage: canonical, datePublished: '2026-10-24', dateModified: '2026-11-14',
+  description, mainEntityOfPage: canonical, datePublished: '2026-10-24', dateModified: modified,
   author: { '@type': 'Organization', name: 'VisaPath.pk', url: 'https://www.visapath.pk/about/' },
   publisher: { '@type': 'Organization', name: 'Tech Traders' },
   citation: sources.map(source => source.url),

@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SchengenCalculator from '../../components/tools/SchengenCalculator.jsx';
+import { schengenDays } from '../../lib/travel-math.js';
+const example = schengenDays([{ entry: '2026-09-01', exit: '2026-09-10' }, { entry: '2026-10-01', exit: '2026-10-20' }], '2026-11-01');
 
 const appSchema = {
   '@context': 'https://schema.org',
@@ -48,6 +50,13 @@ const faqSchema = {
     <SchengenCalculator client:load />
 
     <section class="prose max-w-none mt-12">
+      <h2>Worked example: two visits in the same window</h2>
+      <p>This fictional travel record shows how to read the tool. It is a counting example, not permission to travel.</p>
+      <div class="overflow-x-auto"><table><caption>Check date: 1 November 2026</caption><thead><tr><th scope="col">Visit</th><th scope="col">Entry</th><th scope="col">Exit</th><th scope="col">Days including both dates</th></tr></thead><tbody><tr><th scope="row">First visit</th><td>1 September 2026</td><td>10 September 2026</td><td>10</td></tr><tr><th scope="row">Second visit</th><td>1 October 2026</td><td>20 October 2026</td><td>20</td></tr></tbody></table></div>
+      <p>Enter both visits and set the check date to 1 November 2026. The calculator returns <strong>{example.used} days used</strong> and <strong>{example.remaining} unused days in that snapshot</strong>. All the dates in this example fall inside the selected window. This does not establish that the traveller can take a new 60-day trip: the visa's dates, permitted duration and entries must also allow it.</p>
+      <h3>Prepare a record you can check</h3>
+      <ol><li>List every visit from passport stamps and your travel records, including short visits. Resolve unclear dates before relying on a result.</li><li>Use actual entry and exit dates, rather than ticket purchase dates or hotel nights.</li><li>For a trip spanning several Schengen countries, record the time inside the area without counting internal travel as a new allowance.</li><li>Cross-check your record in the official calculator linked below. If your permission is a residence permit or long-stay visa, confirm which rules apply before using this short-stay counter.</li></ol>
+      <details><summary>Why does a one-night trip count as two days?</summary><p>Entering on 5 September and leaving on 6 September touches two calendar dates. The day counter includes both. If you enter and leave on 5 September, it counts one day.</p></details>
       <h2>Understanding the Schengen 90/180 Rule</h2>
       <p>
         If you hold a Pakistani passport and travel to Europe on a short-stay Schengen visa (Type C), you can spend a maximum of <strong>90 days within any rolling 180-day period</strong>. The 90 days are counted across all 29 Schengen member countries combined — not per country.

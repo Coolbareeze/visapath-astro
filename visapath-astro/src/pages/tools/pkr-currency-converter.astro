@@ -32,6 +32,17 @@ const schema = {
     <CurrencyConverter client:load />
 
     <section class="prose max-w-none mt-12">
+      <h2>Compare an exchange quote with your actual travel budget</h2>
+      <p>A useful comparison starts with the amount you need to receive, not just the advertised exchange rate. Keep the currency and the date of each quote beside the total. The following figures are invented to demonstrate the calculation; they are not today's rates or provider quotes.</p>
+      <div class="overflow-x-auto">
+        <table><caption>Illustration: buying USD 500 with Pakistani rupees</caption><thead><tr><th scope="col">Quote</th><th scope="col">PKR per USD</th><th scope="col">Separate charge</th><th scope="col">Total PKR paid</th></tr></thead><tbody>
+          <tr><th scope="row">Provider A</th><td>280</td><td>1,000</td><td>141,000</td></tr>
+          <tr><th scope="row">Provider B</th><td>282</td><td>0</td><td>141,000</td></tr>
+        </tbody></table>
+      </div>
+      <p>Provider A's lower rate does not make it cheaper in this example: 500 × 280 + 1,000 equals 500 × 282. Ask each provider whether the amount is a final total and whether other charges apply. The converter above estimates the currency value; it cannot include charges that your provider has not quoted.</p>
+      <h3>Build one budget from several currencies</h3>
+      <ol><li>Write down each unpaid item in its original currency: for example, a USD hotel balance and an AED airport transfer.</li><li>Convert each item separately to PKR. Do not add 200 USD and 100 AED and convert the number 300 as a single currency.</li><li>Add the PKR estimates, then record separately quoted bank charges and any extra amount you choose to keep for price changes.</li><li>Remove prepaid items so they are not counted a second time. Repeat the comparison when your travel dates or quotes change.</li></ol>
       <h2>How to convert 10,000 USD to PKR</h2>
       <p>Enter 10,000, select USD as the source currency and PKR as the destination. The estimate uses the rate shown for the date of the latest update. For application costs, use the <a href="/tools/visa-fee-calculator/">visa fee calculator</a>.</p>
 

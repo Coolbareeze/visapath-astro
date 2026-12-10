@@ -10,6 +10,12 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebApplication', na
     <p class="mb-8">Compare base application fees without confusing pounds, US dollars, Canadian dollars and euros. Fees checked {checked}; confirm the official amount before payment.</p>
     <VisaFeeCalculator client:load />
     <section class="prose max-w-none mt-10">
+      <h2>Turn a base fee into an application budget</h2>
+      <p>Use three separate columns in your notes: government charges, required third-party costs and optional services. This keeps the official visa fee visible when comparing an agent's package or an application-centre quote.</p>
+      <div class="overflow-x-auto"><table><caption>A planning worksheet, not a list of mandatory charges</caption><thead><tr><th scope="col">Item to record</th><th scope="col">Where to confirm it</th><th scope="col">Question to resolve</th></tr></thead><tbody><tr><th scope="row">Government application fee</th><td>Official payment service</td><td>Which category, currency and applicant does it cover?</td></tr><tr><th scope="row">Other required costs</th><td>Your route's official instructions</td><td>Are biometrics, insurance or another charge required in this case?</td></tr><tr><th scope="row">Optional services</th><td>Written provider quote</td><td>Can you decline courier, assisted upload or premium facilities?</td></tr><tr><th scope="row">Payment costs</th><td>Your bank or card provider</td><td>What total will be charged in PKR?</td></tr></tbody></table></div>
+      <h3>Example: two adults applying separately</h3>
+      <p>If an official fee is quoted per adult, multiply that fee by the number of adults before adding separately applicable costs. For a hypothetical fee of 100 units each, two adults start at 200 units, not 100. Do not apply this shortcut where the authority publishes a family cap, child reduction or exemption: first check whether the applicants qualify.</p>
+      <p>When comparing two quotes, ask for the same breakdown and the same number of applicants. A lower headline price may exclude a cost shown in the other quote. Keep the date and currency of every quote; do not label a converted market-rate estimate as the official payable PKR fee.</p>
       <h2>Verified base fees</h2>
       <ul>{visaFees.map(fee => <li>{fee.country} — {fee.type}: <strong>{fee.currency} {fee.amount}</strong>. <a href={fee.source}>Official source</a>.</li>)}</ul>
       <h2>How the conversion works</h2>
