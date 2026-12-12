@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { interviewGuidance, interviewSources } from '../../data/interview-guidance.js';
 
 const QUESTIONS = {
   'US B1/B2 (Tourist/Business)': [
@@ -65,11 +66,11 @@ const QUESTIONS = {
     'How long will you stay?',
     'Where will you stay in each city?',
     'Who is paying for this trip?',
-    'Do you have travel insurance for €30,000?',
+    'How have you checked your travel insurance?',
     'What ties do you have to Pakistan?',
     'Have you been to Europe before?',
     'What is your job and salary?',
-    'Can you show return flight ticket?',
+    'What are your return travel arrangements?',
   ],
   'Australia Student Visa': [
     'Why have you chosen Australia?',
@@ -108,9 +109,10 @@ export default function InterviewQuestions() {
       </div>
 
       <p className="text-sm text-gray-600 mb-4">
-        Click each question to practice. Try to answer out loud before revealing.
+        These are VisaPath practice prompts, not an official list of interview questions. You may not be interviewed. Say your own answer first, then open the guidance. Do not memorise invented answers or change facts to fit a tip.
       </p>
 
+      <p className="text-sm mb-4"><a className="underline text-brand-600" href={interviewSources[visa]}>Check the official {visa} application guidance</a>. Practice guidance updated 12 December 2026.</p>
       <ol className="space-y-2">
         {questions.map((q, i) => (
           <li key={i} className="border border-gray-200 rounded-lg hover:border-brand-500">
@@ -119,7 +121,7 @@ export default function InterviewQuestions() {
               <span className="text-gray-800">{q}</span>
             </button>
               <div id={`${id}-tip-${i}`} hidden={!revealed[i]} className="px-6 pb-3 text-sm text-gray-600 italic">
-                Keep your answer short (1–2 sentences), honest, and specific. Have dates, costs, and names ready.
+                {interviewGuidance[visa][i]}
               </div>
           </li>
         ))}
