@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { checklistGuidance as CHECKLISTS } from '../../data/checklist-guidance.js';
 
 const SOURCES = {
   "UK Visitor Visa": "https://www.gov.uk/standard-visitor",
@@ -9,100 +10,6 @@ const SOURCES = {
   "Turkey e-Visa": "https://www.evisa.gov.tr/",
   "Thailand Tourist Visa": "https://www.thaievisa.go.th/"
 };
-const CHECKLISTS = {
-  "UK Visitor Visa": [
-    "Check that the evidence supports a genuine temporary visit; follow the generated document list",
-    "Read the official checklist for nationality, residence and application purpose",
-    "Check passport details, validity and any blank-page requirement",
-    "Complete the current application and save its confirmation",
-    "Prepare the photo / identity evidence requested by the official service",
-    "Explain travel purpose, itinerary, accommodation and payer where requested",
-    "Prepare relevant financial and circumstance evidence in the required format",
-    "Check translation, consent and family-document requirements for your case",
-    "Confirm current fees and keep receipts",
-    "Follow the identity / biometric appointment instructions actually issued",
-    "Save the submitted file and monitor requests and deadlines"
-  ],
-  "US B1/B2 Visa": [
-    "Keep DS-160 confirmation and interview instructions together; an invitation is not a substitute for qualifying",
-    "Read the official checklist for nationality, residence and application purpose",
-    "Check passport details, validity and any blank-page requirement",
-    "Complete the current application and save its confirmation",
-    "Prepare the photo / identity evidence requested by the official service",
-    "Explain travel purpose, itinerary, accommodation and payer where requested",
-    "Prepare relevant financial and circumstance evidence in the required format",
-    "Check translation, consent and family-document requirements for your case",
-    "Confirm current fees and keep receipts",
-    "Follow the identity / biometric appointment instructions actually issued",
-    "Save the submitted file and monitor requests and deadlines"
-  ],
-  "Schengen Tourist Visa": [
-    "Confirm the responsible consulate from your genuine itinerary and check insurance requirements",
-    "Read the official checklist for nationality, residence and application purpose",
-    "Check passport details, validity and any blank-page requirement",
-    "Complete the current application and save its confirmation",
-    "Prepare the photo / identity evidence requested by the official service",
-    "Explain travel purpose, itinerary, accommodation and payer where requested",
-    "Prepare relevant financial and circumstance evidence in the required format",
-    "Check translation, consent and family-document requirements for your case",
-    "Confirm current fees and keep receipts",
-    "Follow the identity / biometric appointment instructions actually issued",
-    "Save the submitted file and monitor requests and deadlines"
-  ],
-  "Canada Visitor Visa": [
-    "Use the document list for the application route supplied by IRCC; follow any biometric request",
-    "Read the official checklist for nationality, residence and application purpose",
-    "Check passport details, validity and any blank-page requirement",
-    "Complete the current application and save its confirmation",
-    "Prepare the photo / identity evidence requested by the official service",
-    "Explain travel purpose, itinerary, accommodation and payer where requested",
-    "Prepare relevant financial and circumstance evidence in the required format",
-    "Check translation, consent and family-document requirements for your case",
-    "Confirm current fees and keep receipts",
-    "Follow the identity / biometric appointment instructions actually issued",
-    "Save the submitted file and monitor requests and deadlines"
-  ],
-  "UAE Tourist Visa": [
-    "Identify the sponsor / submitting channel and request an itemised fee and service quote",
-    "Read the official checklist for nationality, residence and application purpose",
-    "Check passport details, validity and any blank-page requirement",
-    "Complete the current application and save its confirmation",
-    "Prepare the photo / identity evidence requested by the official service",
-    "Explain travel purpose, itinerary, accommodation and payer where requested",
-    "Prepare relevant financial and circumstance evidence in the required format",
-    "Check translation, consent and family-document requirements for your case",
-    "Confirm current fees and keep receipts",
-    "Follow the identity / biometric appointment instructions actually issued",
-    "Save the submitted file and monitor requests and deadlines"
-  ],
-  "Turkey e-Visa": [
-    "Read every supporting-visa/residence and other eligibility condition before payment",
-    "Read the official checklist for nationality, residence and application purpose",
-    "Check passport details, validity and any blank-page requirement",
-    "Complete the current application and save its confirmation",
-    "Prepare the photo / identity evidence requested by the official service",
-    "Explain travel purpose, itinerary, accommodation and payer where requested",
-    "Prepare relevant financial and circumstance evidence in the required format",
-    "Check translation, consent and family-document requirements for your case",
-    "Confirm current fees and keep receipts",
-    "Follow the identity / biometric appointment instructions actually issued",
-    "Save the submitted file and monitor requests and deadlines"
-  ],
-  "Thailand Tourist Visa": [
-    "Follow the mission identified by the official portal for your location and residence",
-    "Read the official checklist for nationality, residence and application purpose",
-    "Check passport details, validity and any blank-page requirement",
-    "Complete the current application and save its confirmation",
-    "Prepare the photo / identity evidence requested by the official service",
-    "Explain travel purpose, itinerary, accommodation and payer where requested",
-    "Prepare relevant financial and circumstance evidence in the required format",
-    "Check translation, consent and family-document requirements for your case",
-    "Confirm current fees and keep receipts",
-    "Follow the identity / biometric appointment instructions actually issued",
-    "Save the submitted file and monitor requests and deadlines"
-  ]
-};
-
 export default function DocumentChecklist() {
   const [visa, setVisa] = useState('Schengen Tourist Visa');
   const [checked, setChecked] = useState({});
@@ -133,7 +40,7 @@ export default function DocumentChecklist() {
       </div>
 
       <div className="flex justify-between items-center mb-4">
-        <div className="text-sm text-gray-600">
+        <div className="text-sm text-gray-600" aria-live="polite">
           <strong>{completedCount}</strong> of {items.length} items · {percent}% complete
         </div>
         <div className="flex gap-2">
@@ -146,6 +53,8 @@ export default function DocumentChecklist() {
         <div className="h-full bg-brand-500 transition-all" style={{ width: `${percent}%` }} />
       </div>
 
+      <h2 className="font-semibold text-xl mb-3">{visa}: preparation tasks</h2>
+      <p className="text-sm text-gray-600 mb-4">Tick a task after checking it for your own trip. Your progress stays on this page only and clears when you reload. Updated 12 December 2026.</p>
       <ul className="space-y-2">
         {items.map((item, i) => (
           <li key={i} className="flex items-start gap-3 p-3 hover:bg-gray-50 rounded-lg cursor-pointer"
