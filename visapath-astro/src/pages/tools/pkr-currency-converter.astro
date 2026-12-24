@@ -5,7 +5,7 @@ import CurrencyConverter from '../../components/tools/CurrencyConverter.jsx';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: 'PKR Currency Converter',
+  name: 'USD to PKR Currency Converter',
   applicationCategory: 'TravelApplication',
   operatingSystem: 'Any',
   url: new URL('/tools/pkr-currency-converter/', Astro.site).href,
@@ -13,8 +13,8 @@ const schema = {
 };
 ---
 <BaseLayout
-  title="USD to PKR & Travel Currency Converter"
-  description="Convert US dollars to Pakistani rupees using the latest available reference rates. Check amounts like 10,000 USD or switch to GBP, EUR, AED and more."
+  title="USD to PKR Converter — 10,000 Dollars & More"
+  description="Convert $10k (10,000 US dollars) to Pakistani rupees with a dated reference rate. Change the amount or compare GBP, EUR, AED, SAR and other travel currencies."
   schema={schema}
 >
   <article class="max-w-3xl mx-auto px-4 py-10">
@@ -24,11 +24,12 @@ const schema = {
       <span>PKR Currency Converter</span>
     </nav>
 
-    <h1 class="text-3xl md:text-4xl font-bold mb-4">PKR Currency Converter</h1>
+    <h1 class="text-3xl md:text-4xl font-bold mb-4">USD to PKR Currency Converter</h1>
     <p class="text-gray-700 mb-8">
-      Quick conversions between Pakistani Rupees and travel currencies you'll actually use.
+      Convert US dollars to Pakistani rupees. Start with 10,000 USD, choose a quick amount or switch to another travel currency.
     </p>
 
+    <p class="text-sm text-gray-600 mb-5"><strong>$10k means 10,000 US dollars.</strong> Its PKR value changes with the exchange rate. The calculator shows the rate update date; your bank or exchange company may add charges.</p>
     <CurrencyConverter client:load />
 
     <section class="prose max-w-none mt-12">
@@ -43,8 +44,8 @@ const schema = {
       <p>Provider A's lower rate does not make it cheaper in this example: 500 × 280 + 1,000 equals 500 × 282. Ask each provider whether the amount is a final total and whether other charges apply. The converter above estimates the currency value; it cannot include charges that your provider has not quoted.</p>
       <h3>Build one budget from several currencies</h3>
       <ol><li>Write down each unpaid item in its original currency: for example, a USD hotel balance and an AED airport transfer.</li><li>Convert each item separately to PKR. Do not add 200 USD and 100 AED and convert the number 300 as a single currency.</li><li>Add the PKR estimates, then record separately quoted bank charges and any extra amount you choose to keep for price changes.</li><li>Remove prepaid items so they are not counted a second time. Repeat the comparison when your travel dates or quotes change.</li></ol>
-      <h2>How to convert 10,000 USD to PKR</h2>
-      <p>Enter 10,000, select USD as the source currency and PKR as the destination. The estimate uses the rate shown for the date of the latest update. For application costs, use the <a href="/tools/visa-fee-calculator/">visa fee calculator</a>.</p>
+      <h2>How much is $10k in Pakistani rupees?</h2>
+      <p>The calculator starts at 10,000 USD to PKR. “$10k”, “$10,000” and “10,000 USD” describe the same amount here. Multiply 10,000 by the displayed PKR-per-dollar reference rate to understand the estimate. Check its update date before using it for a payment. For application costs, use the <a href="/tools/visa-fee-calculator/">visa fee calculator</a>.</p>
 
       <h2>Why your bank may quote a different amount</h2>
       <p>This converter uses reference rates from ExchangeRate-API. Your bank, card provider or exchange company may use a different rate and add charges. Check the displayed update date and ask for the total PKR cost before paying. <a href="https://www.exchangerate-api.com/">Rate provider</a>.</p>

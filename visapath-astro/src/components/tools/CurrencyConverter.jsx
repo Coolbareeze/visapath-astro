@@ -4,8 +4,8 @@ import { convertFee, validRateResponse } from '../../lib/travel-math.js';
 const CURRENCIES = ['USD', 'PKR', 'GBP', 'EUR', 'AED', 'SAR', 'TRY', 'THB', 'MYR', 'CAD', 'AUD', 'SGD', 'QAR', 'OMR', 'CNY', 'JPY', 'INR'];
 
 export default function CurrencyConverter() {
-  const [amount, setAmount] = useState(1);
-  const [from, setFrom] = useState('GBP');
+  const [amount, setAmount] = useState(10000);
+  const [from, setFrom] = useState('USD');
   const [to, setTo] = useState('PKR');
   const [rates, setRates] = useState(null);
   const [updated, setUpdated] = useState('');
@@ -41,7 +41,7 @@ export default function CurrencyConverter() {
   const fmt = (n) => n.toLocaleString(undefined, { maximumFractionDigits: 2 });
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-6">
+    <div id="currency-converter" className="bg-white border border-gray-200 rounded-lg p-6">
       <div className="mb-6">
         <p className="text-sm font-medium text-gray-700 mb-2">Quick USD to PKR amounts</p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Quick USD to PKR amounts">
