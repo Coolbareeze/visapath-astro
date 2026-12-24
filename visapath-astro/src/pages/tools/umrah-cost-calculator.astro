@@ -1,9 +1,49 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Calculator from '../../components/tools/UmrahCostCalculator.jsx';
+import { umrahPriceSamples, priceReviewLabel, priceMaxAgeDays } from '../../data/umrah-prices.js';
+const money = value => 'PKR ' + Math.round(value).toLocaleString('en-PK');
 ---
-<BaseLayout title="Umrah Cost Calculator — Quote-Based Budget Planner" description="Build an Umrah budget from current package and supplier quotes, separating per-traveller costs from shared accommodation and transport."><article class="max-w-3xl mx-auto px-4 py-10"><h1 class="text-3xl font-bold mb-4">Umrah Cost Calculator</h1><p class="mb-8">Build an Umrah budget from current package and supplier quotes, separating per-traveller costs from shared accommodation and transport.</p><Calculator client:load /><section class="prose max-w-none mt-10"><h2>Use your actual quotes</h2><p>Enter the quoted airfare, visa/services and insurance per person. Accommodation and transfer rows are totals for the group, so they are added once. Enter meals and contingency per person. All rows must use the selected currency.</p><h2>Avoid double-counting a package</h2><p>If a package already includes hotels, transfers or insurance, put its relevant total in one row and zero in included rows. Check room occupancy, dates, meals, cancellation conditions and which services are actually confirmed. A budget result does not establish visa or permit approval.</p><h2>Understand the result</h2><p>Per-person rows are multiplied by the traveller count; shared rows are added once. The total is divided by the number of travellers for the average per-person budget. Changing currency clears amounts because this planner does not convert prices.</p><p>For example, four travellers each with PKR 100,000 flights, 20,000 visa/services, 5,000 insurance, 10,000 meals and 5,000 contingency have PKR 560,000 in per-person costs. Add shared hotel totals of 80,000 in Makkah and 60,000 in Madinah, plus 20,000 transfers: the group budget is PKR 720,000, averaging 180,000 each. Convert a per-person room quote to the full group amount before entering a shared hotel total.</p><h2>Keep a planning record</h2><p>Save the supplier name, quote date, validity, inclusions and cancellation terms with your budget. Enter zero where a cost does not apply. No unverified default fares, visa prices or insurance premiums are supplied here.</p><p>Use our <a href="/tools/visa-fee-calculator/">visa fee service</a> and <a href="/guides/">travel guides</a> for the next checks. Calculations remain in your browser.</p></section><section lang="ur-Latn" class="prose max-w-none mt-10" aria-label="Roman Urdu madad">
-  <h2>Pakistan se Umrah ka kitna kharcha hai?</h2>
-  <p>Umrah ka total kharcha tickets, hotel, transport aur package ke mutabiq badalta hai. Upar apne asal quotes aur logon ki tadaad dalain. Per traveller walay khanon mein ek shakhs ka kharcha likhein. Shared walay khanon mein sab ka mil kar total kharcha likhein.</p>
-</section>
-</article></BaseLayout>
+<BaseLayout title="Umrah Planner Pakistan — PKR Budget & Trip Enquiry" description="Plan Umrah from Pakistan with adults, children, hotel nights and rooms. Compare dated published package prices, calculate PKR quotes and prepare your enquiry.">
+  <article class="max-w-6xl mx-auto px-4 py-10">
+    <nav aria-label="Breadcrumb" class="text-sm mb-6"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Umrah planner</nav>
+    <div class="mb-10 max-w-3xl">
+      <p class="text-sm font-semibold tracking-widest text-emerald-800 uppercase mb-3">Pakistan departures · PKR budgets</p>
+      <h1 class="text-4xl md:text-5xl font-bold mb-5">Plan your Umrah.<br /><span class="text-emerald-800">One clear journey, one clear budget.</span></h1>
+      <p class="text-lg leading-relaxed">Choose your city, travellers, hotel nights and room preferences. Build a budget from quoted costs or compare our small published-price sample, then prepare one message for your travel agent.</p>
+      <p lang="ur-Latn" class="mt-4 text-gray-600">Pakistan se Umrah ka plan banayein: log, raatain aur rooms chunain, phir PKR mein kharcha dekhein aur enquiry tayyar karein.</p>
+    </div>
+    <Calculator client:load />
+    <section id="price-research" class="prose max-w-4xl mx-auto mt-14" aria-labelledby="price-heading">
+      <h2 id="price-heading">Published package prices: what the mean tells you</h2>
+      <p>VisaPath reviewed the following public price tables on {priceReviewLabel}. Each figure is an advertised adult price per person for the stated room type, with return flights, visa, hotels and transport described as included. These are selected examples from three operator websites, not a survey of all Pakistani agents or a live booking feed. Hotel locations, night splits, meals and exact departure dates differ.</p>
+      {umrahPriceSamples.map(sample => <section aria-label={sample.label}>
+        <h3>{sample.label}</h3>
+        <div class="overflow-x-auto" role="region" aria-label={sample.label + ' price table'} tabindex="0">
+          <table><caption>Advertised PKR per adult; two website observations per room type</caption><thead><tr><th scope="col">Website</th><th scope="col">Quad</th><th scope="col">Triple</th><th scope="col">Double</th></tr></thead><tbody>
+          {sample.offers.map(offer => <tr><th scope="row"><a href={offer.url}>{offer.provider}</a></th>{[4,3,2].map(room => <td>{money(offer.prices[room])}</td>)}</tr>)}
+          <tr><th scope="row">Arithmetic mean</th>{[4,3,2].map(room => <td><strong>{money(sample.offers.reduce((sum, offer) => sum + offer.prices[room], 0) / sample.offers.length)}</strong></td>)}</tr>
+          </tbody></table>
+        </div>
+        <ul>{sample.offers.map(offer => <li><strong>{offer.provider}:</strong> {offer.advertised}.</li>)}</ul>
+      </section>)}
+      <h3>How we use the research</h3>
+      <p>For each row, the mean is the sum of the two advertised prices divided by two, rounded for display to whole rupees. We compare the same total hotel nights, broad advertised hotel category, flight inclusion and room occupancy. “Days” are not treated as “nights”. We selected one published economy option per website for the 14-night comparison; this is not an average of every departure on those sites. No city uplift, Ramadan supplement or child discount is inferred.</p>
+      <p>The 20-night comparison is a Pakistan-wide reference rather than a city-specific price. The 14-night comparison is limited to Lahore. Neither predicts prices for your chosen month or exact Makkah/Madinah split. Only eligible adult arrangements can load the mean into the budget, and it remains labelled a sample-based allowance. The button stops offering this sample after {priceMaxAgeDays} days from our review until the data is reviewed again. Prices may change sooner.</p>
+      <h3>Ask for a fresh quote when details change</h3>
+      <p>Children, infants, partially occupied private rooms, single rooms, different durations, premium hotels, land-only arrangements and Ramadan or peak travel need their own quotes. A lower sample mean does not mean a provider can supply your trip at that price. Confirm the actual hotels, flights, baggage, visa/insurance, transport, meals, extra charges and cancellation terms in writing before paying.</p>
+    </section>
+    <section class="prose max-w-4xl mx-auto mt-10">
+      <h2>Use your own quotes for a clearer total</h2>
+      <p>Choose “Package price per person” for a complete package and add only costs outside that package. Choose separate quotes when arranging the trip yourself: airfare is per traveller, hotels are per room per night, and services and transport are group totals. All fields use PKR; convert a supplier’s SAR amount first using our <a href="/tools/pkr-currency-converter/">currency converter</a> and keep the original quote.</p>
+      <h3>A fictional example: two adults</h3>
+      <p>Two return flight quotes at PKR 100,000 each, one room for 8 Makkah nights at PKR 8,000 and 6 Madinah nights at PKR 6,000, group services of PKR 40,000 and transport of PKR 20,000 total PKR 360,000 before meals and any extra budget. These invented figures demonstrate the arithmetic; they are not current supplier prices.</p>
+      <h2>Keep the enquiry useful</h2>
+      <p>The preview includes your departure preference, traveller ages, nights, rooms, hotel access, transport and budget. Copy it into a chat with your chosen agent or print your plan. Nothing is sent automatically and no booking is made here. The planner does not collect names, phone numbers, passports or payments.</p>
+      <h2 lang="ur-Latn">Pakistan se Umrah ka kitna kharcha hai?</h2>
+      <p lang="ur-Latn">Kharcha flights, hotel ki jagah, room sharing, raaton aur dates par depend karta hai. Published average sirf shuru ka andaza hai. Apne agent ka asal quote mil jaye to usay PKR walay khanon mein dalain. Package mein jo shamil hai usay dobara add na karein. Family ke bachon aur infants ka alag quote lein.</p>
+      <p>Check the <a href="/guides/umrah-visa-pakistan/">Umrah planning guide and official sources</a>, <a href="/tools/passport-validity-checker/">passport date checker</a> and <a href="/tools/visa-fee-calculator/">fee sources</a> for the next steps. <a href="/contact/">Contact VisaPath</a> for appointment enquiries.</p>
+    </section>
+  </article>
+</BaseLayout>
+<style>#price-research { scroll-margin-top: 6rem; } td { white-space: nowrap; }</style>

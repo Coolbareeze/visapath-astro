@@ -1,0 +1,37 @@
+.umrah-planner { --up-green: #10483d; --up-gold: #f2d393; color: #183c34; }
+.up-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.up-form { min-width: 0; display: grid; gap: 1rem; }
+.up-card { background: #faf8f1; border: 1px solid #dedfd5; border-radius: 1.25rem; padding: 1.5rem; }
+.up-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .6rem; }
+.umrah-planner h2 { font-size: 1.55rem; font-weight: 700; line-height: 1.25; margin-bottom: 1.3rem; }
+.umrah-planner h3 { font-size: 1.15rem; font-weight: 700; margin: 1rem 0 .7rem; }
+.up-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.up-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.up-field { display: flex; flex-direction: column; gap: .45rem; font-size: .9rem; font-weight: 600; min-width: 0; margin-bottom: .6rem; }
+.up-field input, .up-field select, .up-enquiry textarea { width: 100%; min-width: 0; min-height: 46px; border: 1px solid #b5bfb8; border-radius: .6rem; background: white; color: #173d33; padding: .7rem; font: inherit; }
+.up-field small { font-weight: 400; line-height: 1.5; }
+.up-check { display: flex; gap: .6rem; align-items: center; min-height: 44px; font-size: .9rem; }
+.up-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--up-green); flex-shrink: 0; }
+.up-help { font-size: .85rem; line-height: 1.65; margin: .8rem 0; }
+.umrah-planner a { text-decoration: underline; text-underline-offset: 3px; }
+.up-presets, .up-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.up-presets button, .up-secondary { border: 1px solid #82968c; border-radius: .65rem; padding: .65rem .85rem; background: white; color: #143e32; min-height: 44px; font-weight: 600; }
+.up-presets button[aria-pressed=true] { background: #dcece2; border-color: #10483d; }
+.up-summary { position: static; background: var(--up-green); color: #fffaf0; border-radius: 1.4rem; padding: 1.5rem; min-width: 0; }
+.up-facts div, .up-lines div { display: flex; gap: .75rem; justify-content: space-between; padding: .7rem 0; border-bottom: 1px solid #ffffff30; font-size: .9rem; }
+.up-facts dd, .up-lines dd { text-align: right; font-weight: 600; }
+.up-lines dt { flex: 1; }
+.up-lines dd { white-space: nowrap; }
+.up-result { margin: 1.4rem 0; line-height: 1.6; }
+.up-total { display: block; font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.2; margin: .7rem 0; overflow-wrap: anywhere; }
+.up-primary { background: var(--up-gold); color: #173d33; padding: .9rem 1rem; border-radius: .7rem; font-weight: 700; min-height: 48px; width: 100%; }
+.up-primary:disabled { opacity: .6; cursor: not-allowed; }
+.up-enquiry { border-top: 1px solid #ffffff40; margin-top: 1.5rem; padding-top: .5rem; font-size: .9rem; line-height: 1.6; }
+.up-enquiry textarea { margin: 1rem 0; font-size: .85rem; resize: vertical; }
+.up-reference { border-top: 1px solid #b5bfb8; padding-top: 1rem; margin-top: 1rem; font-size: .9rem; line-height: 1.65; }
+.up-reference summary { cursor: pointer; font-weight: 700; padding: .5rem 0; }
+.up-reference p { margin: .8rem 0; }
+.up-print-only { display: none; }
+@media (max-width: 850px) { .up-layout { grid-template-columns: 1fr; } .up-summary { position: static; } }
+@media (max-width: 480px) { .up-grid, .up-three { grid-template-columns: 1fr; } .up-card, .up-summary { padding: 1.15rem; } .up-lines div { flex-wrap: wrap; } }
+@media print { .up-layout { display: block; } .up-summary { position: static; background: white; color: black; border: 1px solid #777; margin-top: 1rem; } .up-card { break-inside: avoid; } .up-enquiry textarea { display: none; } .up-print-only { display: block; white-space: pre-wrap; font: inherit; } }
