@@ -4,11 +4,13 @@ import VisaFeeCalculator from '../../components/tools/VisaFeeCalculator.jsx';
 import { visaFees, checked } from '../../data/visa-fees.js';
 const schema = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Visa Fee Calculator', applicationCategory: 'TravelApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
 ---
-<BaseLayout title="Visa Fee Calculator: Official Fees & PKR Estimates" description="Check sourced UK, US, Canada and Schengen base visa fees in their original currencies, with exchange-rate estimates and official links for other destinations." schema={schema}>
+<BaseLayout title="Visa Fees from Pakistan — Price List & Calculator" description="Compare UK, US, Canada and Schengen visa fees for travel from Pakistan, estimate costs in PKR and find official fee services for other destinations." schema={schema}>
   <article class="max-w-3xl mx-auto px-4 py-10">
-    <h1 class="text-3xl font-bold mb-4">Visa Fee Calculator</h1>
-    <p class="mb-8">Compare base application fees without confusing pounds, US dollars, Canadian dollars and euros. Fees checked {checked}; confirm the official amount before payment.</p>
-    <VisaFeeCalculator client:load />
+    <h1 class="text-3xl font-bold mb-4">Visa Fees from Pakistan</h1>
+    <p class="mb-8">Compare visa prices for travel abroad from Pakistan. The list covers selected UK, US, Canada and Schengen categories; use the calculator for a PKR estimate. Base fees last checked {checked}; confirm the official amount before payment.</p>
+    <aside class="border-l-4 border-brand-600 bg-brand-50 rounded p-4 mb-6" aria-label="Choose the right visa fee information"><p class="font-semibold mb-2">Travelling from Pakistan, or visiting Pakistan?</p><p class="text-sm">This tool covers travel <strong>abroad from Pakistan</strong>. For a visa <strong>to enter Pakistan</strong>, check the <a class="underline text-brand-600" href="https://visa.nadra.gov.pk/">official Pakistan Online Visa System</a> for your nationality and visa category. These are different fee services.</p></aside>
+    <nav aria-label="Visa fee page sections" class="flex flex-wrap gap-4 text-sm mb-6"><a class="underline" href="#fee-calculator">Calculate in PKR</a><a class="underline" href="#visa-price-list">View the base-fee list</a><a class="underline" href="#other-destinations">Other destinations</a></nav>
+    <section id="fee-calculator" aria-labelledby="fee-calculator-heading"><h2 id="fee-calculator-heading" class="text-xl font-semibold mb-4">Visa fee calculator: estimate in PKR</h2><VisaFeeCalculator client:load /></section>
     <section class="prose max-w-none mt-10">
       <h2>Turn a base fee into an application budget</h2>
       <p>Use three separate columns in your notes: government charges, required third-party costs and optional services. This keeps the official visa fee visible when comparing an agent's package or an application-centre quote.</p>
@@ -16,8 +18,12 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebApplication', na
       <h3>Example: two adults applying separately</h3>
       <p>If an official fee is quoted per adult, multiply that fee by the number of adults before adding separately applicable costs. For a hypothetical fee of 100 units each, two adults start at 200 units, not 100. Do not apply this shortcut where the authority publishes a family cap, child reduction or exemption: first check whether the applicants qualify.</p>
       <p>When comparing two quotes, ask for the same breakdown and the same number of applicants. A lower headline price may exclude a cost shown in the other quote. Keep the date and currency of every quote; do not label a converted market-rate estimate as the official payable PKR fee.</p>
-      <h2>Verified base fees</h2>
-      <ul>{visaFees.map(fee => <li>{fee.country} — {fee.type}: <strong>{fee.currency} {fee.amount}</strong>. <a href={fee.source}>Official source</a>.</li>)}</ul>
+      <h2 id="visa-price-list">Visa price list for selected destinations</h2>
+      <p>Base application fees last checked {checked}. This is a selected list, not every country or visa category. Biometrics, health charges, service fees and exemptions can change the amount you pay.</p>
+      <div class="overflow-x-auto" role="region" aria-label="Selected visa base fees" tabindex="0"><table><caption>Government base fees in their original currencies</caption><thead><tr><th scope="col">Destination / category</th><th scope="col">Base fee</th><th scope="col">Check current amount</th></tr></thead><tbody>{visaFees.map(fee => <tr><th scope="row">{fee.country} — {fee.type}</th><td class="whitespace-nowrap">{fee.currency} {fee.amount}</td><td><a href={fee.source}>Official {fee.country} fee source</a></td></tr>)}</tbody></table></div>
+      <h2 id="other-destinations">What about visa prices for other countries?</h2>
+      <p>Choose the exact destination and visa type before comparing costs. Use the official fee-service links in the calculator for Australia, UAE, Türkiye, Thailand, Malaysia and Saudi Arabia. A single “all country visa price” cannot cover different nationalities, categories, exemptions and service charges.</p>
+      <p>If a provider quotes a separate amount in dollars, pounds or another currency, use the <a href="/tools/pkr-currency-converter/">USD to PKR and travel currency converter</a>. The converted amount is a planning estimate, not an official payable PKR fee.</p>
       <h2>How the conversion works</h2>
       <p>Choose a destination/category and output currency. We preserve each fee’s original currency, then convert through reference rates from the same provider. The tool shows the rate date and withholds conversion if rates cannot be loaded or are more than 72 hours old. Original fees remain visible.</p>
       <p>For example, a CAD fee must first be valued in CAD. Treating CAD 100 as USD 100 would overstate its value. Our conversion accounts for the source currency rather than treating every number as US dollars.</p>
